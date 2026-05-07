@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德语语法侦探：黄金画册失窃案</title>
+    <style>
+        :root {
+            --paper-color: #f4f1ea;
+            --ink-color: #2c3e50;
+            --accent-color: #a93226;
+            --success-color: #27ae60;
+        }
+
+        body {
+            background-color: #2c3e50;
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--ink-color);
+            display: flex; justify-content: center; padding: 20px;
+        }
+
+        .container {
+            background-color: var(--paper-color);
+            width: 100%; max-width: 800px; padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5); border-radius: 5px;
+            background-image: radial-gradient(#dcd7c9 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        h1 { text-align: center; color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; }
+        h2 { border-left: 5px solid var(--accent-color); padding-left: 10px; margin-top: 30px; font-size: 1.2em; }
+        
+        .mission-info { font-style: italic; background: #e9e4d4; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #d1ccbc; }
+        .question-block { margin-bottom: 25px; line-height: 1.6; }
+        .sentence { background: rgba(0,0,0,0.05); padding: 8px 12px; border-radius: 3px; display: block; margin: 8px 0; border-left: 3px solid #ccc; }
+
+        select, input { padding: 8px; font-family: inherit; border: 1px solid #ccc; border-radius: 4px; }
+
+        .safe-box {
+            margin-top: 50px; padding: 30px; background: #34495e; color: white;
+            text-align: center; border-radius: 10px; border: 4px solid #95a5a6;
+        }
+
+        .code-inputs { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+        .code-inputs input { width: 50px; height: 50px; text-align: center; font-size: 24px; font-weight: bold; background: #ecf0f1; border: none; color: #333; }
+
+        button {
+            background: var(--accent-color); color: white; border: none; padding: 12px 30px;
+            font-size: 18px; cursor: pointer; border-radius: 5px; transition: 0.3s;
+        }
+
+        button:hover { background: #e74c3c; }
+        #result-message { margin-top: 20px; font-weight: bold; min-height: 24px; }
+        .hint { font-size: 0.9em; color: #666; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🕵️‍♂️ 德语侦探：黄金画册失窃案</h1>
+    
+    <div class="mission-info">
+        <strong>案情报告：</strong> 柏林国家图书馆的黄金画册在深夜失踪。现场留下了四个语法线索，只有将所有加密逻辑转化为数字，才能解开保险箱密码。
+    </div>
+
+    <!-- 第一关 -->
+    <h2>🔓 第一关：指纹鉴定 (Logisches Subjekt)</h2>
+    <p>判断句子是否可以（或已经）使用 <strong>Infinitiv mit zu</strong> 结构。是记 <strong>1</strong>，否记 <strong>0</strong>。</p>
+    <div class="question-block">
+        1. <span class="sentence"><strong>Der Bibliothekar</strong> behauptet, dass <strong>er</strong> zur Tatzeit geschlafen hat.</span>
+        2. <span class="sentence"><strong>Der Detektiv</strong> empfiehlt <strong>dem Zeugen</strong>, keine Angst <strong>zu</strong> haben.</span>
+        3. <span class="sentence"><strong>Müller</strong> möchte, dass <strong>die Polizei</strong> sofort kommt.</span>
+        4. <span class="sentence"><strong>Ich</strong> habe die Absicht, <strong>den Fall</strong> heute noch <strong>zu</strong> lösen.</span>
+        <span class="hint">💡 逻辑：四个数字相加即为第一位密码。</span>
+    </div>
+
+    <!-- 第二关 -->
+    <h2>🔓 第二关：监控录像 (Konjunktionen)</h2>
+    <p>代码表：zu+Inf. = <strong>1</strong> | um...zu = <strong>2</strong> | statt...zu = <strong>3</strong> | ohne...zu = <strong>4</strong></p>
+    <div class="question-block">
+        A. <span class="sentence">Es ist sehr kalt, aber der Verdächtige verlässt das Gebäude, ______ seinen Mantel ______ (mitnehmen).</span>
+        B. <span class="sentence">Der Wachmann hat vergessen, ______ die Tür ______ (abschließen).</span>
+        C. <span class="sentence">Wir brauchen einen Experten, ______ das alte Schloss ______ (öffnen).</span>
+        <span class="hint">💡 逻辑：A + B + C 的代码总和即为第二位密码。</span>
+    </div>
+
+    <!-- 第三关 -->
+    <h2>🔓 第三关：证词重组 (Infinitiv vs. dass)</h2>
+    <p>思考如何合并原句。根据应使用的结构，选择对应分值。</p>
+    <div class="question-block">
+        D. <span class="sentence">Müller schaut sich die Fotos an. Er liest den Polizeibericht nicht.</span>
+        改写建议：Müller..., statt ________________. (lesen) <br>
+        <select id="scoreD">
+            <option value="0">--选择结构分值--</option>
+            <option value="2">使用 statt... zu (2分)</option>
+            <option value="1">使用 statt dass... (1分)</option>
+        </select>
+        <br><br>
+        E. <span class="sentence">Der Detektiv arbeitet die ganze Nacht. Sein Assistent soll aber endlich schlafen.</span>
+        改写建议：Der Detektiv..., statt ________________. (schlafen) <br>
+        <select id="scoreE">
+            <option value="0">--选择结构分值--</option>
+            <option value="1">使用 statt... zu (1分)</option>
+            <option value="3">使用 statt dass... (3分)</option>
+        </select>
+        <br><br>
+        F. <span class="sentence">Der Verdächtige verlässt das Gebäude. Niemand bemerkt ihn dabei.</span>
+        改写建议：Der Verdächtige..., ohne ________________. (bemerken) <br>
+        <select id="scoreF">
+            <option value="0">--选择结构分值--</option>
+            <option value="1">使用 ohne... zu (1分)</option>
+            <option value="4">使用 ohne dass... (4分)</option>
+        </select>
+        <span class="hint">💡 逻辑：D + E + F 的总分为第三位密码。</span>
+    </div>
+
+    <!-- 第四关 -->
+    <h2>🔓 第四关：侦探的直觉 (Fehleranalyse)</h2>
+    <p>找出唯一一个语法<strong>完全正确</strong>的句子编号。</p>
+    <div class="question-block">
+        1. Es ist schwierig, ohne die Hilfe der Polizei den Täter finden.<br>
+        2. Müller bittet die Direktorin, ihm den Schlüssel zu geben.<br>
+        3. Er geht ins Gefängnis, um dass er seine Strafe bekommt.<br>
+        4. Der Dieb rennt weg, ohne er hat die Beute dabei.
+    </div>
+
+    <!-- 保险箱 -->
+    <div class="safe-box">
+        <h3>🔐 终极密码锁</h3>
+        <div class="code-inputs">
+            <input type="number" id="digit1" maxlength="1">
+            <input type="number" id="digit2" maxlength="1">
+            <input type="number" id="digit3" maxlength="1">
+            <input type="number" id="digit4" maxlength="1">
+        </div>
+        <button onclick="unlockSafe()">验证密码</button>
+        <div id="result-message"></div>
+    </div>
+</div>
+
+<script>
+    function unlockSafe() {
+        const d1 = document.getElementById('digit1').value;
+        const d2 = document.getElementById('digit2').value;
+        const d3 = document.getElementById('digit3').value;
+        const d4 = document.getElementById('digit4').value;
+        
+        // 第三关实时分值计算
+        const scoreD = parseInt(document.getElementById('scoreD').value);
+        const scoreE = parseInt(document.getElementById('scoreE').value);
+        const scoreF = parseInt(document.getElementById('scoreF').value);
+        const step3Total = scoreD + scoreE + scoreF;
+
+        const msg = document.getElementById('result-message');
+
+        // 答案逻辑
+        // 1: 1+1+0+1 = 3
+        // 2: 4(ohne zu)+1(zu)+2(um zu) = 7
+        // 3: 2(D:statt zu)+3(E:statt dass)+4(F:ohne dass) = 9
+        // 4: 2
+        
+        if (d1 == '3' && d2 == '7' && d3 == '9' && d4 == '2' && step3Total == 9) {
+            msg.innerHTML = "🎉 密码正确！保险箱已开启，黄金画册安全！";
+            msg.style.color = "#27ae60";
+        } else {
+            msg.innerHTML = "❌ 密码错误，线索中断。请重新检查逻辑主语与从句结构。";
+            msg.style.color = "#e74c3c";
+        }
+    }
+</script>
+
+</body>
+</html>
